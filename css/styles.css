@@ -1,17 +1,61 @@
-body {
-    background-color: #121212;
-    color: #ffffff;
+:root {
+    --color-primario: #6c757d;
+    --color-secundario: #e9ecef;
+    --color-fondo: #ffffff;
+    --color-texto: #212529;
+    --radio: 0.25rem;
+    --sombra: rgba(0, 0, 0, 0.1);
 }
-.card {
-    border: none;
-    background-color: #212121;
-}
-.card:hover {
-    background-color: #343a40;
-}
+
 .navbar {
-    background-color: #212529;
+    background-color: var(--color-secundario) !important;
 }
-.navbar-brand, .nav-link {
-    color: #ffffff;
+
+.nav-link {
+    color: var(--color-texto) !important;
+}
+
+.nav-link:hover {
+    color: var(--color-primario) !important;
+}
+
+.btn {
+    border-radius: var(--radio);
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--sombra) 0px 4px 8px;
+}
+
+footer {
+    background-color: var(--color-secundario) !important;
+    color: var(--color-texto) !important;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: linear-gradient(to bottom, #f2f2f2, #e6e6e6);
+}
+
+.card {
+    border-radius: var(--radio);
+    box-shadow: var(--sombra) 0px 4px 8px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: var(--sombra) 0px 8px 16px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
