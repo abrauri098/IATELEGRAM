@@ -22,8 +22,10 @@ document.addEventListener('DOMContentLoaded', function () {
     function addToCart(event) {
         if (event.target.classList.contains('add-to-cart')) {
             const gameName = event.target.getAttribute('data-game');
-            cartItems.push(gameName);
-            updateCartContent();
+            if (!cartItems.includes(gameName)) {
+                cartItems.push(gameName);
+                updateCartContent();
+            }
         }
     }
 
@@ -38,6 +40,6 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             cartContent.textContent = 'No hay productos en el carrito.';
         }
-        document.querySelector('.add-to-cart').closest('.btn-primary').textContent = `Carrito (${cartItems.length})`;
+        document.querySelector('.btn-primary[data-bs-toggle="modal"]').textContent = `Carrito (${cartItems.length})`;
     }
 });
