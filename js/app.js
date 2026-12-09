@@ -4,8 +4,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const cartContent = document.getElementById('cartContent');
     let cartItems = [];
 
-    filterSelect.addEventListener('change', filterGames);
-    gameCatalog.addEventListener('click', addToCart);
+    if (filterSelect) {
+        filterSelect.addEventListener('change', filterGames);
+    }
+
+    if (gameCatalog) {
+        gameCatalog.addEventListener('click', addToCart);
+    }
 
     function filterGames() {
         const selectedConsole = filterSelect.value;
@@ -40,6 +45,9 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             cartContent.textContent = 'No hay productos en el carrito.';
         }
-        document.querySelector('.btn-primary[data-bs-toggle="modal"]').textContent = `Carrito (${cartItems.length})`;
+        const cartButton = document.querySelector('.btn-primary[data-bs-toggle="modal"]');
+        if (cartButton) {
+            cartButton.textContent = `Carrito (${cartItems.length})`;
+        }
     }
 });
