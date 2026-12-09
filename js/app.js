@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function() {
     const filterSelect = document.getElementById('consoleFilter');
     const gameCatalog = document.getElementById('gameCatalog');
     const cartContent = document.getElementById('cartContent');
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         const cartButton = document.querySelector('.btn-primary[data-bs-toggle="modal"]');
         if (cartButton) {
-            cartButton.textContent = `Carrito (${cartItems.length})`;
+            cartButton.textContent = `Carrito  (${cartItems.length})`;
         }
     }
 });
