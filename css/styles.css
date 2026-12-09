@@ -1,0 +1,20 @@
+body {
+    background-color: #121212;
+    color: #ffffff;
+}
+.card {
+    border: none;
+    background-color: #212121;
+}
+.card:hover {
+    background-color: #343a40;
+}
+.badge {
+    background-color: #0d6efd;
+}
+.navbar {
+    background-color: #212529;
+}
+.navbar-brand, .nav-link {
+    color: #ffffff;
+}

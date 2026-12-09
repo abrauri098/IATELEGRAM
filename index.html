@@ -6,28 +6,8 @@
     <title>Tienda de Videjuegos Retro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #121212;
-            color: #ffffff;
-        }
-        .card {
-            border: none;
-            background-color: #212121;
-        }
-        .card:hover {
-            background-color: #343a40;
-        }
-        .badge {
-            background-color: #0d6efd;
-        }
-        .navbar {
-            background-color: #212529;
-        }
-        .navbar-brand, .nav-link {
-            color: #ffffff;
-        }
-    </style>
+    
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -118,50 +98,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const filterSelect = document.getElementById('consoleFilter');
-            const gameCatalog = document.getElementById('gameCatalog');
-            const cartContent = document.getElementById('cartContent');
-            let cartItems = [];
-
-            filterSelect.addEventListener('change', filterGames);
-            gameCatalog.addEventListener('click', addToCart);
-
-            function filterGames() {
-                const selectedConsole = filterSelect.value;
-                const games = gameCatalog.querySelectorAll('.card');
-                games.forEach(game => {
-                    if (selectedConsole === 'all' || game.querySelector('.badge').textContent.toLowerCase() === selectedConsole) {
-                        game.style.display = 'block';
-                    } else {
-                        game.style.display = 'none';
-                    }
-                });
-            }
-
-            function addToCart(event) {
-                if (event.target.classList.contains('add-to-cart')) {
-                    const gameName = event.target.getAttribute('data-game');
-                    cartItems.push(gameName);
-                    updateCartContent();
-                }
-            }
-
-            function updateCartContent() {
-                cartContent.innerHTML = '';
-                if (cartItems.length > 0) {
-                    cartItems.forEach(item => {
-                        const itemElement = document.createElement('p');
-                        itemElement.textContent = item;
-                        cartContent.appendChild(itemElement);
-                    });
-                } else {
-                    cartContent.textContent = 'No hay productos en el carrito.';
-                }
-                document.querySelector('.add-to-cart').closest('.btn-primary').textContent = `Carrito (${cartItems.length})`;
-            }
-        });
-    </script>
+    
+<script src="js/app.js" defer></script>
 </body>
 </html>
