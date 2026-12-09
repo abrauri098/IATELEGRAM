@@ -3,119 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda de Videojuegos Retro</title>
+    <title>Videojuegos Retro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        .card {
-            margin-bottom: 20px;
+        .game-container {
+            padding: 20px;
+        }
+        .game-image {
+            max-width: 100%;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Tienda de Videojuegos Retro</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Catalogo</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Contacto</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
     <div class="container mt-5">
-        <h1>Catalogo de Juegos</h1>
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-            <div class="col">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">Juego 1</h5>
-                        <p class="card-text">Descripción del juego 1.</p>
-                    </div>
-                </div>
+        <h1 class="text-center">Videojuegos Retro</h1>
+        <div class="row">
+            <div class="col-md-4 game-container">
+                <img src="https://via.placeholder.com/300x200?text=Super+Nes" alt="Super NES" class="game-image">
+                <h3>Super NES</h3>
+                <p>Videojuegos icónicos del Super Nintendo Entertainment System.</p>
             </div>
-            <div class="col">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">Juego 2</h5>
-                        <p class="card-text">Descripción del juego 2.</p>
-                    </div>
-                </div>
+            <div class="col-md-4 game-container">
+                <img src="https://via.placeholder.com/300x200?text=Sega+Genesis" alt="Sega Genesis" class="game-image">
+                <h3>Sega Genesis</h3>
+                <p>Clásicos de Sega en el Sega Genesis.</p>
             </div>
-            <div class="col">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">Juego 3</h5>
-                        <p class="card-text">Descripción del juego 3.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">Juego 4</h5>
-                        <p class="card-text">Descripción del juego 4.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">Juego 5</h5>
-                        <p class="card-text">Descripción del juego 5.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col">
-                <div class="card h-100">
-                    <img src="https://via.placeholder.com/200" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title">Juego 6</h5>
-                        <p class="card-text">Descripción del juego 6.</p>
-                    </div>
-                </div>
+            <div class="col-md-4 game-container">
+                <img src="https://via.placeholder.com/300x200?text=Nintendo+64" alt="Nintendo 64" class="game-image">
+                <h3>Nintendo 64</h3>
+                <p>Videojuegos de alta calidad en el Nintendo 64.</p>
             </div>
         </div>
     </div>
-
-    <div class="container mt-5">
-        <h2>Formulario de Contacto</h2>
-        <form>
-            <div class="mb-3">
-                <label for="nombre" class="form-label">Nombre</label>
-                <input type="text" class="form-control" id="nombre" required>
-            </div>
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" required>
-            </div>
-            <div class="mb-3">
-                <label for="mensaje" class="form-label">Mensaje</label>
-                <textarea class="form-control" id="mensaje" rows="3" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Enviar</button>
-        </form>
-    </div>
-
-    <footer class="bg-dark text-white text-center mt-5 py-3">
-        <p>&copy; 2023 Tienda de Videojuegos Retro</p>
-    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
