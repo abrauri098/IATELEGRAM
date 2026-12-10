@@ -1,35 +1,32 @@
 document.addEventListener('DOMContentLoaded', () => {
-    let display = document.getElementById('display');
-    if (!display) return;
+    const display = document.getElementById('display');
 
-    window.appendDigit = function(digit) {
-        if (display.value === "0") {
-            display.value = digit;
-        } else {
-            display.value += digit;
-        }
-    };
+    function appendDigit(digit) {
+        if (!display) return;
+        display.value += digit;
+    }
 
-    window.performOperation = function(operation) {
+    function performOperation(operator) {
+        if (!display || !display.value.includes('.')) return;
+        display.value += operator;
+    }
+
+    function clearDisplay() {
+        if (!display) return;
+        display.value = '';
+    }
+
+    function deleteLastEntry() {
+        if (!display) return;
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculateResult() {
+        if (!display) return;
         try {
-            const result = eval(display.value);
-            display.value = String(result);
-        } catch (error) {
+            display.value = eval(display.value);
+        } catch (e) {
             display.value = 'Error';
         }
-    };
-
-    window.clearDisplay = function() {
-        display.value = '0';
-    };
-
-    window.deleteLastEntry = function() {
-        if (!display.value || display.value === "0") return;
-        
-        display.value = display.value.slice(0, -1);
-      
-        if (!display.value) {
-          display.value = '0';
-        }
-    };
+    }
 });
