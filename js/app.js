@@ -1,9 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const navLinkBuenasTardes = document.querySelector('.nav-link[href="#buenas-tardes"]');
-    if (!navLinkBuenasTardes) return;
-
-    navLinkBuenasTardes.addEventListener('click', (event) => {
-        event.preventDefault();
-        alert('¡Buenas Tardes! Espero que te estés relajando y disfrutando de un buen momento.');
-    });
+    let display = document.getElementById('display');
+    if (!display) return;
+  
+    function appendDigit(digit) {
+        if (display.value === "0") {
+            display.value = digit;
+        } else {
+            display.value += digit;
+        }
+    }
+    
+    function performOperation(operation) {
+        try {
+            const result = eval(display.value);
+            display.value = String(result);
+        } catch (error) {
+            display.value = 'Error';
+        }
+    }
+    
+    function clearDisplay() {
+        display.value = '0';
+    }
+  
+    function deleteLastEntry() {
+        if (!display.value || display.value === "0") return;
+        
+        display.value = display.value.slice(0, -1);
+      
+        if (!display.value) {
+          display.value = '0';
+        }
+    }
 });
