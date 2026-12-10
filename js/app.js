@@ -25,16 +25,50 @@ document.addEventListener('DOMContentLoaded', () => {
         display.value = display.value.slice(0, -1);
     }
 
-    // Calcular el resultado
+    // Calcular el resultado (igual y sumar)
     function calculateResult() {
         if (!display) return;
         try {
             const result = eval(display.value);
             display.value = isFinite(result) ? result : 'Error';
-        } catch (e) {
+        } catch (_) {
             display.value = 'Error';
         }
     }
+
+    /* Función adicional de “Sumar” que simplemente calcula la expresión actual.
+       Se expone al ámbito global para poder usarla desde un botón creado dinámicamente. */
+    window.sumar = () => {
+        if (!display) return;
+        try {
+            const sum = eval(display.value);
+            display.value = isFinite(sum) ? sum : 'Error';
+        } catch (_) {
+            display.value = 'Error';
+        }
+    };
+
+    // Crear el botón "Suma" y añadirlo a la interfaz
+    (function createSummationButton() {
+        const container = document.querySelector('.container');
+        if (!container || !display) return;
+
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'row';
+
+        const btnSumar = document.createElement('button');
+        btnSumar.type = 'button';
+        btnSumar.textContent = 'SUMAR';
+        btnSumar.onclick = window.sumar;
+        btnSumar.style.marginTop = '10px';          /* Ajuste visual opcional */
+        btnSumar.setAttribute(
+            'class',
+            'btn btn-info'
+        ); // Utiliza una clase de Bootstrap para el estilo
+
+        rowDiv.appendChild(btnSumar);
+        container.appendChild(rowDiv);
+    })();
 
     /* Exponer las funciones al ámbito global para que puedan ser llamadas desde los atributos onclick del HTML */
     window.appendDigit = appendDigit;
